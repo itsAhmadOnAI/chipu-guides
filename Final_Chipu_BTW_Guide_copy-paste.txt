@@ -1,0 +1,26 @@
+Claude Code /btw: the BTW guide (Chipu, @claudeatemybrain)
+
+THE IDEA
+/btw asks a question about your current work without adding to the conversation history. Claude answers from what is already in the conversation: your messages, its replies and the tool results it has gathered.
+
+STEP 1: Type /btw and ask
+/btw what was the name of that config file again?
+Works while Claude is processing a response; it runs independently and doesn't interrupt the main turn. It sees everything in the conversation so far, except the reply Claude is still writing. A later side question also sees your earlier ones (newest 20 exchanges are replayed until you clear them).
+
+STEP 2: Know the catch
+- No tools: can't read files, run commands or search.
+- Single response: no follow-up turns; ask another /btw.
+- Low cost while the prompt cache is warm (not free).
+Use /btw for what Claude already knows from this session; use a subagent to find out something new.
+
+STEP 3: Need more? Keys on the answer
+f = fork into a background subagent with full tool access (local sessions only)
+c = copy the answer as raw Markdown
+Space / Enter / Esc = dismiss
+x = clear earlier /btw exchanges
+Run /btw with no question to reopen your latest exchange.
+
+GOOD TO KNOW
+Shift+Left / Shift+Right (or [ and ]) step between earlier answers (v2.1.257+). VS Code: /btw opens a panel (extension v2.1.227+). With a subagent transcript open, /btw answers from that transcript (v2.1.314+). In the terminal the thread is kept in memory and is gone when you exit.
+
+Docs: code.claude.com/docs/en/interactive-mode#side-questions-with-btw
