@@ -1,0 +1,35 @@
+CHIPU GOAL GUIDE: stop typing "keep going" to Claude (copy-paste version)
+Docs: https://code.claude.com/docs/en/goal
+
+THE IDEA
+/goal sets a completion condition. After each turn, a small, fast model checks whether it holds. If it is not met yet, Claude starts another turn instead of waiting for you. When it is met, the goal clears. If the checker judges the condition impossible, the goal also clears, with the reason in the transcript.
+
+STEP 1: SET IT
+Inside Claude Code type /goal and the condition:
+/goal all tests in test/auth pass
+- Setting a goal starts a turn at once, with the condition as the directive. No separate prompt.
+- One goal is active per session. A new /goal replaces the old one.
+- A "/goal active" indicator shows how long it has been running.
+
+STEP 2: WRITE A CONDITION THAT HOLDS
+The checker only judges what Claude has shown in the conversation. It does not run commands or read files itself, so write the condition as something Claude's own output can prove.
+- One measurable end state: a test result, a build exit code, a file count, an empty queue.
+- A stated check: for example "npm test exits 0" or "git status is clean".
+- Constraints that matter: for example "no other test file is modified".
+A condition can be up to 4,000 characters.
+
+STEP 3: ADD A LIMIT
+Put a turn or time clause in the condition so it cannot run forever:
+/goal all tests pass, or stop after 20 turns
+Claude reports progress against the clause each turn, and the checker judges it from the conversation.
+
+CHECK IT AND CLEAR IT
+/goal         shows the condition, how long it ran, turns evaluated, token spend and the checker's last reason
+/goal clear   removes an active goal (stop, off, reset, none and cancel work too)
+
+GOOD TO KNOW
+- Cost: the checker's tokens are billed in addition to your normal usage.
+- Permissions: a goal does not change your permission mode. In Manual mode Claude still asks before tool calls your settings do not allow. Run /goal in auto mode to let turns run unattended.
+- Hooks: /goal is unavailable when hooks are disabled (disableAllHooks is true) and follows the same workspace trust rule as hooks.
+- Stuck: if Claude makes no tool use for several turns in a row, Claude Code stops the loop and returns control to you with the goal still set.
+- Resume: a goal that was still active comes back with --continue or --resume; the turn count and timer reset.
