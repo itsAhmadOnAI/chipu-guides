@@ -12,3 +12,5 @@ Free step-by-step guides for Claude Code tips from the Chipu reels.
 | Turn on the experimental Code Mode in Claude Code (one block of code, many calls) | Comment CODEMODE | [Final_Chipu_CODEMODE_Guide.pdf](Final_Chipu_CODEMODE_Guide.pdf) · [copy-paste text](Final_Chipu_CODEMODE_Guide_copy-paste.txt) |
 | Spend less usage on small jobs with `/effort low` + `ultrathink` for hard ones | Comment EFFORT | [Final_Chipu_EFFORT_Guide.pdf](Final_Chipu_EFFORT_Guide.pdf) · [copy-paste text](Final_Chipu_EFFORT_Guide_copy-paste.txt) |
 | Keep Claude working until a condition is met with `/goal` | Comment GOAL | [Final_Chipu_GOAL_Guide.pdf](Final_Chipu_GOAL_Guide.pdf) · [copy-paste text](Final_Chipu_GOAL_Guide_copy-paste.txt) |
+| Undo Claude's changes with `/rewind` or Esc Esc (checkpoints) | Comment REWIND | [Final_Chipu_REWIND_Guide.pdf](Final_Chipu_REWIND_Guide.pdf) · [copy-paste text](Final_Chipu_REWIND_Guide_copy-paste.txt) |
+| See what is filling Claude's context window with `/context` | Comment CONTEXT | [Final_Chipu_CONTEXT_Guide.pdf](Final_Chipu_CONTEXT_Guide.pdf) · [copy-paste text](Final_Chipu_CONTEXT_Guide_copy-paste.txt) |
