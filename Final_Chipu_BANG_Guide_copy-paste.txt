@@ -1,0 +1,21 @@
+Claude Code ! shell mode: the BANG guide (Chipu, @claudeatemybrain)
+
+THE IDEA
+Prefix your input with ! to run a shell command directly, without going through Claude. It doesn't require Claude to interpret or approve the command, shows real-time output, and adds the command and its output to the conversation context.
+
+STEP 1: Start with !
+! git status
+! npm test
+! ls -la
+Pasted text that starts with ! enters shell mode when pasted into an empty prompt. Shell-mode commands run outside the sandbox even if sandboxing is on (the sandbox applies to commands Claude runs).
+
+STEP 2: Claude sees the output
+Claude responds to the output automatically once it lands in the transcript, e.g. ! npm test gives an explanation of failures without a second prompt. The response costs the same as a normal prompt. To add output to context without a response, set respondToBashCommands to false in settings.json.
+
+STEP 3: Long one? Ctrl+B
+Ctrl+B moves a running command to the background; you can keep working while it runs. In tmux, press Ctrl+B twice. /tasks shows running shells and subagents.
+
+GOOD TO KNOW
+Tab completes from earlier ! commands in the current project. A token with a / (like ./src/ or ~/) shows a file dropdown, Tab accepts. Exit shell mode with Esc, Backspace or Ctrl+U on an empty prompt. Ctrl+S stashes a draft, and a stashed ! command comes back in shell mode.
+
+Docs: code.claude.com/docs/en/interactive-mode#shell-mode-with-prefix
