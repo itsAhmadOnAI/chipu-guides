@@ -1,0 +1,32 @@
+CHIPU REWIND GUIDE: undo what Claude changed in two keys (copy-paste version)
+Docs: https://code.claude.com/docs/en/checkpointing
+
+THE IDEA
+Claude Code tracks the file edits Claude makes with its file editing tools. Every prompt you send that starts a turn creates a new checkpoint. Checkpoints are saved with the conversation, so you can still run /rewind after you resume a session.
+Snapshots are kept for the 100 most recent checkpoints in a session, and cleaned up about 30 days after the session last saved one.
+
+STEP 1: OPEN THE REWIND MENU
+Press Esc twice when the prompt input is empty. Or type:
+/rewind
+- /undo is an alias of /rewind.
+- Outside vim mode, if the prompt box contains text, double Esc clears it instead of opening the menu. Press Up to bring the text back. In vim mode, press Esc twice from NORMAL mode.
+
+STEP 2: PICK A POINT, THEN CHOOSE
+The menu lists the prompts you sent in the session. Select one, then pick an action:
+- Restore code and conversation: revert both code and conversation to that point
+- Restore conversation: rewind to that message while keeping current code
+- Restore code: revert file changes while keeping the conversation
+- Summarize from here: compress the conversation from this point forward, freeing context window space
+- Summarize up to here: compress the conversation before this point, keeping later messages intact
+- Never mind: back to the list, no changes
+The two code restore options only appear when that point has tracked file changes. After restoring the conversation, the original prompt comes back into the input box so you can edit it and send it again.
+
+BONUS: SUMMARIZE
+Summarizing doesn't change files on disk. To guide the summary, highlight a Summarize option with the arrow keys, type what to focus on where it says "add context (optional)", then press Enter. To branch off and keep the original session intact, use /branch or claude --continue --fork-session instead.
+
+WHAT REWIND CAN'T UNDO
+- A file that only Bash commands changed isn't tracked. Use Git to revert it. (Once Claude has edited a file, later Bash changes to it can be undone.)
+- Subagent edits usually aren't captured; only files Claude had already edited in your conversation are restored.
+- Restoring code can discard changes you or another session made to a file Claude edited. Commit or copy the file first.
+- Symlinked and hard-linked files are skipped.
+- Checkpoints are for quick, session-level recovery, not a replacement for Git.
