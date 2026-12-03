@@ -15,3 +15,4 @@ Free step-by-step guides for Claude Code tips from the Chipu reels.
 | Undo Claude's changes with `/rewind` or Esc Esc (checkpoints) | Comment REWIND | [Final_Chipu_REWIND_Guide.pdf](Final_Chipu_REWIND_Guide.pdf) · [copy-paste text](Final_Chipu_REWIND_Guide_copy-paste.txt) |
 | See what is filling Claude's context window with `/context` | Comment CONTEXT | [Final_Chipu_CONTEXT_Guide.pdf](Final_Chipu_CONTEXT_Guide.pdf) · [copy-paste text](Final_Chipu_CONTEXT_Guide_copy-paste.txt) |
 | Ask Claude a side question without interrupting it using `/btw` | Comment BTW | [Final_Chipu_BTW_Guide.pdf](Final_Chipu_BTW_Guide.pdf) · [copy-paste text](Final_Chipu_BTW_Guide_copy-paste.txt) |
+| Run a command without asking Claude using `!` shell mode, and `Ctrl+B` to background it | Comment BANG | [Final_Chipu_BANG_Guide.pdf](Final_Chipu_BANG_Guide.pdf) · [copy-paste text](Final_Chipu_BANG_Guide_copy-paste.txt) |
