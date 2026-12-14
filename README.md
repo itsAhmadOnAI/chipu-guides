@@ -17,3 +17,4 @@ Free step-by-step guides for Claude Code tips from the Chipu reels.
 | Ask Claude a side question without interrupting it using `/btw` | Comment BTW | [Final_Chipu_BTW_Guide.pdf](Final_Chipu_BTW_Guide.pdf) · [copy-paste text](Final_Chipu_BTW_Guide_copy-paste.txt) |
 | Run a command without asking Claude using `!` shell mode, and `Ctrl+B` to background it | Comment BANG | [Final_Chipu_BANG_Guide.pdf](Final_Chipu_BANG_Guide.pdf) · [copy-paste text](Final_Chipu_BANG_Guide_copy-paste.txt) |
 | Shrink a long chat without losing it: `/compact` (with a focus) instead of `/clear` | Comment COMPACT | [Final_Chipu_COMPACT_Guide.pdf](Final_Chipu_COMPACT_Guide.pdf) · [copy-paste text](Final_Chipu_COMPACT_Guide_copy-paste.txt) |
+| Stop re-typing the same prompt: save it as a skill (one `SKILL.md`) and run it with `/name` | Comment SKILL | [Final_Chipu_SKILL_Guide.pdf](Final_Chipu_SKILL_Guide.pdf) · [copy-paste text](Final_Chipu_SKILL_Guide_copy-paste.txt) |
