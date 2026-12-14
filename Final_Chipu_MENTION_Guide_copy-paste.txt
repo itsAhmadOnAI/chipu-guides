@@ -1,0 +1,25 @@
+CHIPU · MENTION GUIDE: Hand Claude the right file with @
+(Claude Code docs, read 2026-12-14: code.claude.com/docs/en/common-workflows, "Reference files and directories")
+
+THE IDEA
+Use @ to quickly include files or directories without waiting for Claude to read them. The file's content goes into the conversation when it fits the Read tool's token limit (25,000 tokens by default). A text file larger than 256KB isn't included.
+Example: Explain the logic in @src/utils/auth.js
+
+STEP 1: Type @ and a file name
+@file             includes that file; paths can be relative or absolute
+Many files        mention as many as you need, e.g. "@file1.js and @file2.js"
+
+STEP 2: Press Tab to finish the path
+Type @            a suggestion menu opens
+Tab               completes the path
+
+STEP 3: Works for folders too
+@src/components   directory references show file listings, not contents
+@server:resource  MCP resources too, e.g. @github:repos/owner/repo/issues
+
+A FEW MORE DETAILS
+- An @ file reference also adds the CLAUDE.md in the file's directory and its parent directories to the context.
+- A Read deny rule for a path stops Claude Code from including that file.
+- CLAUDE_CODE_DISABLE_FILE_MENTIONS=1 (v2.1.299+) stops @ references from including content; Claude then gets only the paths and reads them with its file tools.
+
+Docs: https://code.claude.com/docs/en/common-workflows
