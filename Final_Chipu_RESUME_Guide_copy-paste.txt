@@ -1,0 +1,31 @@
+CHIPU · RESUME GUIDE: Resume yesterday's chat
+(Claude Code docs, read 2026-12-14: code.claude.com/docs/en/sessions, cli-reference, common-workflows)
+
+THE IDEA
+Claude Code saves every conversation locally as you work, so you can return after exiting the terminal or running /clear. A session belongs to a project directory: start Claude in the same folder to find it again.
+Transcripts are stored at ~/.claude/projects/<project>/<session-id>.jsonl and kept 30 days by default (setting: cleanupPeriodDays).
+
+STEP 1: Reopen the last chat
+claude --continue        (short form: claude -c)
+Reopens the most recent session in the current directory. If there is none yet it prints "No conversation found to continue".
+claude -c -p "query" continues without the interface (for scripts).
+
+STEP 2: Pick an older chat
+claude --resume          opens the session picker
+/resume                  switches to another session from inside a running session
+Picker keys: Enter = resume, Space = preview, Ctrl+R = rename, type to search, Ctrl+A = all projects, Ctrl+W = all worktrees, Ctrl+B = current git branch, Esc = exit.
+claude --resume <name or session-id> resumes one directly.
+
+STEP 3: Give chats a name
+/rename auth-refactor    names the current session (also shown on the prompt bar)
+claude -n auth-refactor  names it at startup
+Then: claude --resume auth-refactor   or   /resume auth-refactor (inside a session)
+An exact match resumes directly; a name that matches several sessions opens the picker.
+
+GOOD TO KNOW
+- Comes back: your messages, tool calls and results, the model, and (from a terminal) the permission mode. A compacted chat continues from its summary.
+- Not restored, so pass them again: --mcp-config, --plugin-dir, --add-dir, --settings, --fallback-model, --tools / --allowedTools / --disallowedTools.
+- Resuming the same session in two terminals at once writes to one transcript: add --fork-session to keep both (or use /branch inside a session).
+- Sessions started with claude -p or the Agent SDK are left out of the picker and --continue; resume them by session ID.
+
+Docs: https://code.claude.com/docs/en/sessions
