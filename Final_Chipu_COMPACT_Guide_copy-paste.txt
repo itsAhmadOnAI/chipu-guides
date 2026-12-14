@@ -1,0 +1,24 @@
+CHIPU · COMPACT GUIDE: Compact it, don't lose it
+(Claude Code docs, read 2026-12-14: code.claude.com/docs/en/commands and /context-window)
+
+THE IDEA
+/clear   Starts a new conversation with empty context. The old one stays in the /resume picker. Aliases: /reset, /new.
+/compact Summarizes the conversation so far; you keep going in the same conversation.
+Rule of thumb: new task? /clear. Same task, chat getting long? /compact.
+
+STEP 1: Type /compact
+/compact
+"Free up context by summarizing the conversation so far."
+/context shows what is filling the window.
+
+STEP 2: Add a focus
+/compact focus on the login bug
+/compact [instructions] takes optional focus instructions for the summary (the docs' own example: /compact focus on the API changes).
+Make it permanent: add a "Compact Instructions" section to CLAUDE.md.
+
+STEP 3: What comes back after a compaction
+- Project-root CLAUDE.md: reloaded from disk
+- Auto memory: reloaded from disk
+- Files: up to five recently touched files come back (as text, or a path to read again)
+- Background commands keep running
+Claude also compacts on its own near the limit, but detailed instructions from early on may be lost. Put persistent rules in CLAUDE.md.
