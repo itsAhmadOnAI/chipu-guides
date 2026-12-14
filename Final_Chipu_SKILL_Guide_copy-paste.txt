@@ -1,0 +1,30 @@
+CHIPU · SKILL GUIDE: Stop re-typing your prompt
+(Claude Code docs, read 2026-12-14: code.claude.com/docs/en/skills)
+
+THE IDEA
+A skill is a folder with a file named SKILL.md inside.
+Personal: ~/.claude/skills/<skill-name>/SKILL.md  (all your projects on this machine)
+Project:  .claude/skills/<skill-name>/SKILL.md    (that repository; you can commit it to share with your team)
+The folder name becomes the command: a folder called review gives you /review.
+
+STEP 1: Make the folder
+mkdir -p ~/.claude/skills/review
+The file must be named SKILL.md. A name: line in its frontmatter can override the folder name.
+
+STEP 2: Write SKILL.md (save as ~/.claude/skills/review/SKILL.md)
+---
+description: Reviews my uncommitted changes. Use when I ask for a review.
+---
+
+Review my uncommitted changes.
+List bugs first, then risks.
+Keep it short.
+
+The description (between the --- lines, starting on the first line of the file) is what Claude uses to decide when to load the skill. Below it goes your prompt as plain markdown.
+
+STEP 3: Run it
+/review
+Claude uses skills when relevant, or you can invoke one directly with /skill-name.
+Text you type after the command lands in $ARGUMENTS: put $ARGUMENTS in SKILL.md, then "/review auth.py" hands "auth.py" to the prompt.
+New skill not showing? Run /reload-skills (Claude Code normally picks up new skills in the current session).
+Only you, never Claude: add disable-model-invocation: true to the frontmatter.
