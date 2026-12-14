@@ -1,0 +1,33 @@
+CHIPU · PHONE GUIDE: Check your Claude job from the couch
+(Claude Code docs, read 2026-12-14: code.claude.com/docs/en/remote-control)
+
+THE IDEA
+Remote Control connects the Claude app (iOS, Android) or claude.ai/code to a Claude Code session running ON YOUR COMPUTER. Files, tools and MCP servers stay on your machine; the phone is a window into that session.
+Needs: a Pro, Max, Ultra, Team or Enterprise plan, signed in with /login (API keys are not supported). On Team and Enterprise an Owner must turn it on first.
+This is not a cloud session: cloud sessions run on Anthropic's cloud, Remote Control runs on your laptop.
+
+STEP 1: Start it
+Already in a session? Type:
+/remote-control
+(short form: /rc). It carries over your current conversation. Add a name to set the title: /remote-control My Project
+Or start a new session with it on:
+claude --remote-control      (alias: claude --rc)
+Server mode (several sessions, press spacebar for the QR code):
+claude remote-control        (alias: claude rc)
+
+STEP 2: Open it on your phone
+Claude Code shows a link and a QR code (run /remote-control again any time to see them).
+- Scan the QR code: it opens the session in the Claude app.
+- Or open the link: claude.ai/code in any browser.
+- Or open the Claude app, tap Code, and find the session in the list. Online sessions show a computer icon with a green dot.
+No app yet? Run /mobile in Claude Code for a QR code to the app store link.
+
+STEP 3: Work from both sides
+The conversation stays in sync on every connected device: message from the terminal, the browser or your phone.
+Attach a photo or file from your phone; Claude sees photos directly in your message.
+These work from mobile and web: /compact, /clear, /context, /usage, /recap, plus /model sonnet and /effort high (give the value as an argument). Some commands, like /resume and /plugin, work only in the local terminal.
+
+GOOD TO KNOW
+- Keep the computer on: Remote Control runs as a local process. If you close the terminal, the session goes offline. If the laptop sleeps or the network drops, it reconnects automatically when it is back.
+- Push alerts: install the Claude app, sign in with the same account, allow notifications, then run /config and turn on "Push when Claude decides" and/or "Push when actions required". You can also ask: "notify me when the tests finish".
+- Security: your session makes outbound HTTPS requests only and opens no inbound ports. While connected, the transcript is stored on Anthropic servers.
