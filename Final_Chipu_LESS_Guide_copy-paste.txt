@@ -1,0 +1,30 @@
+CHIPU · LESS GUIDE: Three settings that cut your Claude Code usage
+(Claude Code docs, read 2026-12-14: code.claude.com/docs/en/costs and /model-config)
+
+THE IDEA
+Token costs scale with context size: the more context Claude processes, the more tokens you use. Run /usage to see where yours goes.
+
+SETTING 1: Pick the right model
+/model sonnet            switches model right now, in the middle of a session (/model alone opens the picker)
+opus = complex, multi-step work (the docs' recommended starting point for most coding). sonnet = lighter, well-scoped tasks, and it costs less than Opus. haiku = simple tasks (also an option for simple subagents: model: haiku). opusplan = Opus to plan, Sonnet to build.
+In the picker: Enter saves your choice as the default, s switches for this session only.
+
+SETTING 2: Turn the effort down
+/effort low              lower effort is faster and cheaper for straightforward tasks
+/effort                  opens an interactive slider; /effort auto clears your saved level
+Levels (Sonnet 5.5 / Opus 5.5): low, medium, high, xhigh, max. Mid-session, the next message runs at the new level.
+Other ways: claude --effort low (one session), or the CLAUDE_CODE_EFFORT_LEVEL environment variable.
+
+SETTING 3: Start fresh between tasks
+/rename auth-refactor    name the session first so you can find it later (/resume to return)
+/clear                   starts a new session with empty context; the docs: "/clear costs nothing"
+Stale context wastes tokens on every message that follows.
+/compact Focus on code samples and API usage   when you need to keep going: summarises history and keeps what you name. Reading a big context to summarise it is itself a large request.
+
+A FEW MORE HABITS (from the same page)
+- Be specific: "add input validation to the login function in auth.ts" beats "improve this codebase".
+- Plan mode (Shift+Tab) for complex tasks, before the expensive work.
+- /mcp: disable servers you are not using. /context shows what takes up space.
+- /usage: session usage, plus a plan usage breakdown with recommendations on Pro, Max and Team plans.
+
+Docs: https://code.claude.com/docs/en/costs
