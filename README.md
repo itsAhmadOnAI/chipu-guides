@@ -18,3 +18,8 @@ Free step-by-step guides for Claude Code tips from the Chipu reels.
 | Run a command without asking Claude using `!` shell mode, and `Ctrl+B` to background it | Comment BANG | [Final_Chipu_BANG_Guide.pdf](Final_Chipu_BANG_Guide.pdf) · [copy-paste text](Final_Chipu_BANG_Guide_copy-paste.txt) |
 | Shrink a long chat without losing it: `/compact` (with a focus) instead of `/clear` | Comment COMPACT | [Final_Chipu_COMPACT_Guide.pdf](Final_Chipu_COMPACT_Guide.pdf) · [copy-paste text](Final_Chipu_COMPACT_Guide_copy-paste.txt) |
 | Stop re-typing the same prompt: save it as a skill (one `SKILL.md`) and run it with `/name` | Comment SKILL | [Final_Chipu_SKILL_Guide.pdf](Final_Chipu_SKILL_Guide.pdf) · [copy-paste text](Final_Chipu_SKILL_Guide_copy-paste.txt) |
+| Check your Claude Code job from your phone with `/remote-control` | Comment PHONE | [Final_Chipu_PHONE_Guide.pdf](Final_Chipu_PHONE_Guide.pdf) · [copy-paste text](Final_Chipu_PHONE_Guide_copy-paste.txt) |
+| Reopen yesterday's chat with `claude --continue` / `--resume` and `/rename` | Comment RESUME | [Final_Chipu_RESUME_Guide.pdf](Final_Chipu_RESUME_Guide.pdf) · [copy-paste text](Final_Chipu_RESUME_Guide_copy-paste.txt) |
+| Use less: `/model`, `/effort` and `/clear` | Comment LESS | [Final_Chipu_LESS_Guide.pdf](Final_Chipu_LESS_Guide.pdf) · [copy-paste text](Final_Chipu_LESS_Guide_copy-paste.txt) |
+| Find an old prompt with Ctrl+R history search | Comment SEARCH | [Final_Chipu_SEARCH_Guide.pdf](Final_Chipu_SEARCH_Guide.pdf) · [copy-paste text](Final_Chipu_SEARCH_Guide_copy-paste.txt) |
+| Point Claude at a file with `@` mentions | Comment MENTION | [Final_Chipu_MENTION_Guide.pdf](Final_Chipu_MENTION_Guide.pdf) · [copy-paste text](Final_Chipu_MENTION_Guide_copy-paste.txt) |
