@@ -1,0 +1,30 @@
+CHIPU · SEARCH GUIDE: Find any old prompt with Ctrl+R
+(Claude Code docs, read 2026-12-14: code.claude.com/docs/en/interactive-mode, "Command history" and "Reverse search with Ctrl+R")
+
+THE IDEA
+Claude Code keeps a history of the prompts you type, and Up-arrow recall reaches prompts from past sessions of the same project. History is stored per working directory. Up/Down steps through recent prompts; Ctrl+R searches the whole history.
+
+STEP 1: Press Ctrl+R and type a word
+Ctrl+R            starts reverse history search at the prompt
+Then type a word you remember from the prompt. Classic view: the current match appears in the prompt input.
+Fullscreen view: Ctrl+R opens a search dialog instead. Type to filter, Up and Down move through the matches, and a preview pane shows the start of the highlighted one.
+
+STEP 2: Press Ctrl+R again for older matches
+Ctrl+R again      cycles through older matches (classic inline search)
+Up / Down         move through the list (fullscreen dialog)
+Ctrl+S            in the dialog, cycles the scope: this session, this project, all projects
+Tip: to find a prompt when all you remember is something long you pasted in (an error log), press Ctrl+R and type a word from the paste. Requires Claude Code v2.1.314 or later.
+
+STEP 3: Press Tab to bring it back
+Tab               accepts the match and keeps editing (fullscreen dialog: Enter or Tab places the match in the prompt input)
+Esc               classic search: also accepts the match. In the fullscreen dialog, Esc cancels.
+Enter             classic search: accepts and runs it immediately
+Ctrl+C            classic search: cancels and restores your original input (Backspace on an empty search cancels too)
+
+A FEW MORE SHORTCUTS (same page)
+- Up arrow: press once on an empty prompt right after clearing a draft with Ctrl+C to bring the draft back (v2.1.288+).
+- Esc Esc (with text typed): clears the draft and saves it to history so Up recalls it. On an empty prompt it opens the rewind menu.
+- Vim mode: / opens the same reverse search as Ctrl+R.
+- Ctrl+S at the prompt: stashes what you typed; pressed again on an empty prompt it restores it.
+
+Docs: https://code.claude.com/docs/en/interactive-mode
