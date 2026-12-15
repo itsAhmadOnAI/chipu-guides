@@ -1,0 +1,23 @@
+CHIPU · PASTE GUIDE: Show Claude the picture, don't describe it
+(Claude Code docs, read 2026-12-15: code.claude.com/docs/en/common-workflows, "Work with images")
+
+THE IDEA
+Use images when text descriptions would be unclear or cumbersome. Screenshots of errors, UI designs, diagrams and mockups all work, and you can work with multiple images in a conversation.
+
+STEP 1: Copy it, then press Ctrl+V
+Copy an image, then in the Claude Code prompt press Ctrl+V to paste it into the CLI.
+On Windows and WSL use Alt+V instead.
+Claude refers to the image as [Image #1].
+
+STEP 2: Ask about it
+Here's a screenshot of the error. What's causing it?
+Describe the UI elements in this screenshot
+Generate CSS to match this design mockup
+Are there any problematic elements in this diagram?
+
+STEP 3: Or drag and drop it
+Drag and drop an image into the Claude Code window.
+Or give Claude the path: Analyze this image: /path/to/your/image.png
+
+GOOD TO KNOW
+Cmd+Click (Mac) or Ctrl+Click (Windows/Linux) a reference like [Image #1] to open the image in your default viewer.
